@@ -34,3 +34,7 @@ coverage
 
 # Vitest
 __screenshots__/
+
+# Dokumen
+gform-usability-testing.md
+kunci-jawaban-gform.md
