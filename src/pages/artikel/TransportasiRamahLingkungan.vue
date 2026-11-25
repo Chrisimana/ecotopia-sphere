@@ -4,8 +4,8 @@
     <header class="bg-background text-white py-16">
       <div class="container mx-auto px-4">
         <div class="max-w-6xl mx-auto text-center">
-          <h1 class="text-4xl md:text-5xl font-bold mb-6">.</h1>
-          <p class="text-xl text-ghost-white">.</p>
+          <h1 class="text-4xl md:text-5xl font-bold mb-6">Transportasi Ramah Lingkungan: Strategi Mobilitas Hijau untuk Kota Cerdas Berkelanjutan</h1>
+          <p class="text-xl text-ghost-white">Gunakan sepeda atau transportasi umum untuk menekan emisi karbon</p>
         </div>
       </div>
     </header>
@@ -153,17 +153,28 @@
 </template>
 
 <script setup>
-const shareArticle = () => {
+const shareArticle = async () => {
+  const shareData = {
+    title: 'Transportasi Ramah Lingkungan - EcoTopia Sphere',
+    text: 'Gunakan sepeda atau transportasi umum untuk menekan emisi karbon',
+    url: window.location.href
+  }
+
   if (navigator.share) {
-    navigator.share({
-      title: 'Hemat Energi Listrik - EcoTopia Sphere',
-      text: 'Pelajari strategi hemat energi listrik untuk lingkungan yang berkelanjutan',
-      url: window.location.href
-    })
-  } else {
-    // Fallback untuk browser yang tidak support Web Share API
-    navigator.clipboard.writeText(window.location.href)
+    try {
+      await navigator.share(shareData)
+    } catch (error) {
+      // Pengguna membatalkan dialog share, abaikan
+    }
+    return
+  }
+
+  // Fallback untuk browser yang tidak support Web Share API
+  try {
+    await navigator.clipboard.writeText(shareData.url)
     alert('Link artikel telah disalin ke clipboard!')
+  } catch (error) {
+    prompt('Salin link artikel ini:', shareData.url)
   }
 }
 </script>

@@ -2,7 +2,7 @@
   <section class="relative text-white py-16">
 
     <!-- Background -->
-    <div class="absolute inset-0 bg-background/50 z-0"></div>
+    <div class="absolute inset-0 bg-background/50 z-[1]"></div>
     <div class="absolute inset-0 z-0">
       <img
           :src="inovasiBg"

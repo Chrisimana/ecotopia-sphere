@@ -57,7 +57,7 @@ import icon21 from '../../assets/icons/tips/kurangi-penggunaan-plastik.svg'
 import icon22 from '../../assets/icons/tips/kompos-sampah-organik.svg'
 import icon23 from '../../assets/icons/tips/transportasi-ramah-lingkungan.svg'
 import icon24 from '../../assets/icons/tips/carpooling.svg'
-import icon25 from '../../assets/icons/tips/kendaraan-listrik .svg'
+import icon25 from '../../assets/icons/tips/kendaraan-listrik.svg'
 
 const activeCategory = ref('Semua')
 const categories = ['Semua', 'Energi', 'Air', 'Sampah', 'Transportasi']

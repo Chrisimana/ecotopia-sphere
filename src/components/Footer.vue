@@ -5,7 +5,7 @@
       <!-- Brand Section -->
       <div>
         <h3 class="text-2xl font-bold mb-2">EcoTopia Sphere</h3>
-        <p class="text-while mb-4">Circle of Green Life for a Smarter Future</p>
+        <p class="text-white mb-4">Circle of Green Life for a Smarter Future</p>
 
         <!-- Social Media Icons -->
         <div class="flex space-x-4">
@@ -19,7 +19,7 @@
 
       <!-- Navigasi Links Section -->
       <div>
-        <h4 class="font-bold mb-4 text-while">Navigasi</h4>
+        <h4 class="font-bold mb-4 text-white">Navigasi</h4>
         <ul class="space-y-2">
 
           <!-- Link ke halaman Beranda -->
@@ -48,5 +48,3 @@
     </div>
   </footer>
 </template>
-<script setup lang="ts">
-</script>

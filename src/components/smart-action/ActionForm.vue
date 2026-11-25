@@ -16,7 +16,7 @@
       <label class="block font-semibold mb-2 text-primary">Kategori:</label>
 
       <!-- Custom Dropdown -->
-      <div class="relative">
+      <div ref="dropdownRef" class="relative">
         <button
             type="button"
             @click="isDropdownOpen = !isDropdownOpen"
@@ -114,6 +114,7 @@ const form = reactive({
 })
 
 const isDropdownOpen = ref(false)
+const dropdownRef = ref(null)
 const isSubmitting = ref(false)
 const submitStatus = ref('')
 const submitStatusClass = ref('')
@@ -175,7 +176,7 @@ const handleSubmit = async () => {
 
 // Close dropdown when clicking outside
 const handleClickOutside = (event) => {
-  if (!event.target.closest('.relative')) {
+  if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
     isDropdownOpen.value = false
   }
 }

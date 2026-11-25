@@ -37,7 +37,7 @@
               v-for="action in actions"
               :key="action.id"
               class="bg-white rounded-lg border border-light-silver shadow-sm flex-shrink-0 p-4 md:p-6 mx-2 md:mx-3"
-              :style="{ width: `calc(${100 / visibleCards}% - ${isMobile ? '16px' : isTablet ? '20px' : '24px'})` }"
+              :style="{ width: `calc(${100 / visibleCards}% - ${isMobile ? '16px' : '24px'})` }"
           >
             <!-- Header dengan nama -->
             <div class="mb-3 md:mb-4">
@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   actions: {
@@ -83,12 +83,19 @@ const visibleCards = computed(() => {
   return 3
 })
 
-const totalSlides = computed(() => {
-  return Math.max(1, Math.ceil(props.actions.length / visibleCards.value))
+// Slider bergeser 1 kartu per klik, jadi index maksimal = jumlah kartu - kartu yang terlihat
+const maxIndex = computed(() => {
+  return Math.max(0, props.actions.length - visibleCards.value)
 })
 
-const maxIndex = computed(() => {
-  return Math.max(0, Math.ceil(props.actions.length / visibleCards.value) - 1)
+// Pastikan index tetap valid saat ukuran layar atau jumlah aksi berubah
+watch(maxIndex, (max) => {
+  if (currentIndex.value > max) currentIndex.value = max
+})
+
+// Kembali ke awal saat ada aksi baru supaya aksi terbaru langsung terlihat
+watch(() => props.actions.length, () => {
+  currentIndex.value = 0
 })
 
 const nextSlide = () => {

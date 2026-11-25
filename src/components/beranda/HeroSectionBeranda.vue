@@ -4,7 +4,7 @@
   <section class="relative text-white min-h-screen flex items-center">
 
     <!-- Background Overlay & Image -->
-    <div class="absolute inset-0 bg-background/70 z-0"></div>
+    <div class="absolute inset-0 bg-background/70 z-[1]"></div>
     <div class="absolute inset-0 z-0">
       <img
           :src="berandaBg"
