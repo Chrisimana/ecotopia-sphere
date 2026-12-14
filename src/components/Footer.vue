@@ -11,8 +11,9 @@
         <div class="flex space-x-4">
 
           <!-- Icon & Link Github -->
-          <a href="https://github.com/Chrisimana" target="_blank" rel="noopener noreferrer" class="text-white hover:text-accent transition">
-            <img src="../assets/icons/footer/github.svg" alt="Github" class="w-6 h-6">
+          <a href="https://github.com/Chrisimana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-accent transition">
+            <img src="../assets/icons/footer/github.svg" alt="" aria-hidden="true" class="w-6 h-6">
+            <span>GitHub</span>
           </a>
         </div>
       </div>
@@ -36,6 +37,29 @@
 
           <!-- Link ke halaman Smart Action -->
           <li><router-link to="/smart-action" class="hover:text-accent transition">Smart Action</router-link></li>
+        </ul>
+      </div>
+
+      <!-- Hubungi Kami Section -->
+      <div>
+        <h4 class="font-bold mb-4 text-white">Hubungi Kami</h4>
+        <ul class="space-y-3">
+
+          <!-- Email pengelola -->
+          <li>
+            <a href="mailto:11241022@student.itk.ac.id" class="inline-flex items-center gap-2 hover:text-accent transition break-all">
+              <img src="../assets/icons/footer/email.svg" alt="" aria-hidden="true" class="w-5 h-5 flex-shrink-0">
+              <span>11241022@student.itk.ac.id</span>
+            </a>
+          </li>
+
+          <!-- GitHub pengelola -->
+          <li>
+            <a href="https://github.com/Chrisimana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition">
+              <img src="../assets/icons/footer/github.svg" alt="" aria-hidden="true" class="w-5 h-5 flex-shrink-0">
+              <span>GitHub: Chrisimana</span>
+            </a>
+          </li>
         </ul>
       </div>
     </div>

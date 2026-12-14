@@ -36,12 +36,21 @@
           <div
               v-for="action in actions"
               :key="action.id"
-              class="bg-white rounded-lg border border-light-silver shadow-sm flex-shrink-0 p-4 md:p-6 mx-2 md:mx-3"
+              class="bg-white rounded-lg border shadow-sm flex-shrink-0 p-4 md:p-6 mx-2 md:mx-3 transition-all duration-500"
+              :class="action.id === highlightId ? 'border-primary ring-4 ring-secondary bg-accent/30' : 'border-light-silver'"
               :style="{ width: `calc(${100 / visibleCards}% - ${isMobile ? '16px' : '24px'})` }"
           >
             <!-- Header dengan nama -->
-            <div class="mb-3 md:mb-4">
+            <div class="mb-3 md:mb-4 flex items-start justify-between gap-2">
               <h3 class="font-bold text-background text-base md:text-lg">{{ action.name || 'Anonim' }}</h3>
+
+              <!-- Penanda aksi yang baru dikirim -->
+              <span
+                  v-if="action.id === highlightId"
+                  class="flex-shrink-0 bg-primary text-white px-2 py-0.5 rounded-full text-xs font-semibold"
+              >
+                Baru ditambahkan
+              </span>
             </div>
 
             <!-- Konten aksi -->
@@ -49,7 +58,7 @@
 
             <!-- Kategori -->
             <span class="inline-block bg-accent text-background px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm font-medium">
-              {{ action.category }}
+              {{ getCategoryLabel(action.category) }}
             </span>
           </div>
         </div>
@@ -65,11 +74,16 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { getCategoryLabel } from './categoryOptions.js'
 
 const props = defineProps({
   actions: {
     type: Array,
     default: () => []
+  },
+  highlightId: {
+    type: Number,
+    default: null
   }
 })
 

@@ -1,15 +1,20 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="bg-white p-6 rounded-lg border border-gray-200 max-w-lg mx-auto shadow-sm">
+  <form @submit.prevent="handleSubmit" novalidate class="bg-white p-6 rounded-lg border border-gray-200 max-w-lg mx-auto shadow-sm">
     <div class="mb-4">
       <label for="name" class="block font-semibold mb-2 text-primary">Nama:</label>
       <input
           id="name"
           v-model="form.name"
           type="text"
-          class="w-full px-3 py-2 rounded border border-gray-300 bg-white text-background focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all duration-200 placeholder-gray-400 text-sm"
+          @input="errors.name = ''"
+          :aria-invalid="!!errors.name"
+          aria-describedby="name-error"
+          class="w-full px-3 py-2 rounded border bg-white text-background focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all duration-200 placeholder-gray-400 text-sm"
+          :class="errors.name ? 'border-red-500' : 'border-gray-300'"
           placeholder="Masukkan nama kamu..."
           required
       />
+      <p v-if="errors.name" id="name-error" class="mt-1 text-sm text-red-600">{{ errors.name }}</p>
     </div>
 
     <div class="mb-4">
@@ -61,11 +66,16 @@
       <textarea
           id="action"
           v-model="form.action"
-          class="w-full px-3 py-2 rounded border border-gray-300 bg-white text-background focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all duration-200 placeholder-gray-400 resize-none text-sm"
+          @input="errors.action = ''"
+          :aria-invalid="!!errors.action"
+          aria-describedby="action-error"
+          class="w-full px-3 py-2 rounded border bg-white text-background focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all duration-200 placeholder-gray-400 resize-none text-sm"
+          :class="errors.action ? 'border-red-500' : 'border-gray-300'"
           placeholder="Ceritakan aksi hijau yang kamu lakukan...."
           required
           rows="4"
       ></textarea>
+      <p v-if="errors.action" id="action-error" class="mt-1 text-sm text-red-600">{{ errors.action }}</p>
     </div>
 
     <!-- Status Message -->
@@ -93,7 +103,7 @@
       <h3 class="text-lg font-bold text-gray-900 mb-2">Aksi Berhasil Dikirim!</h3>
       <p class="text-gray-600 mb-4">Terima kasih telah berbagi aksi hijau Anda.</p>
       <button
-          @click="showSuccessPopup = false"
+          @click="closeSuccessPopup"
           class="w-full bg-primary text-white py-2 rounded hover:bg-secondary transition-colors"
       >
         Tutup
@@ -104,13 +114,20 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
+import { categoryOptions } from './categoryOptions.js'
 
-const emit = defineEmits(['submit'])
+const emit = defineEmits(['submit', 'popup-closed'])
 
 const form = reactive({
   name: '',
   action: '',
   category: 'Energi',
+})
+
+// Pesan kesalahan per kolom
+const errors = reactive({
+  name: '',
+  action: ''
 })
 
 const isDropdownOpen = ref(false)
@@ -119,14 +136,6 @@ const isSubmitting = ref(false)
 const submitStatus = ref('')
 const submitStatusClass = ref('')
 const showSuccessPopup = ref(false)
-
-const categoryOptions = [
-  { value: 'Energi', label: 'Hemat Energi' },
-  { value: 'Air', label: 'Hemat Air' },
-  { value: 'Sampah', label: 'Kelola Sampah' },
-  { value: 'Transportasi', label: 'Transportasi Ramah' },
-  { value: 'Lainnya', label: 'Lainnya' }
-]
 
 const isValid = computed(() => {
   return form.name.trim() && form.action.trim()
@@ -143,7 +152,12 @@ const selectCategory = (value) => {
 }
 
 const handleSubmit = async () => {
-  if (!isValid.value || isSubmitting.value) return
+  if (isSubmitting.value) return
+
+  // Validasi: isian kosong atau hanya spasi dianggap kosong
+  errors.name = form.name.trim() ? '' : 'Nama tidak boleh kosong'
+  errors.action = form.action.trim() ? '' : 'Aksi tidak boleh kosong'
+  if (!isValid.value) return
 
   isSubmitting.value = true
   submitStatus.value = 'Mengirim aksi...'
@@ -172,6 +186,12 @@ const handleSubmit = async () => {
   } finally {
     isSubmitting.value = false
   }
+}
+
+// Popup sukses hanya tertutup lewat tombol "Tutup"
+const closeSuccessPopup = () => {
+  showSuccessPopup.value = false
+  emit('popup-closed')
 }
 
 // Close dropdown when clicking outside

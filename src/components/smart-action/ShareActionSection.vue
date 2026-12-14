@@ -6,7 +6,7 @@
         Ceritakan aksi kecil yang kamu lakukan hari ini dan jadilah inspirasi bagi warga lain
       </p>
 
-      <ActionForm @submit="$emit('submit', $event)" />
+      <ActionForm @submit="$emit('submit', $event)" @popup-closed="$emit('popup-closed')" />
     </div>
   </section>
 </template>
@@ -14,5 +14,5 @@
 <script setup>
 import ActionForm from './ActionForm.vue'
 
-defineEmits(['submit'])
+defineEmits(['submit', 'popup-closed'])
 </script>

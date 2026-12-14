@@ -1,8 +1,8 @@
 <template>
   <div class="bg-white">
     <HeroSectionSmartAction />
-    <ShareActionSection @submit="handleSubmit" />
-    <SharedActionsSection :actions="actions" />
+    <ShareActionSection @submit="handleSubmit" @popup-closed="startHighlightTimer" />
+    <SharedActionsSection :actions="actions" :highlight-id="highlightId" />
     <CtaSectionSmartAction />
   </div>
 </template>
@@ -18,6 +18,10 @@ import CtaSectionSmartAction from '../components/smart-action/CtaSectionSmartAct
 // State untuk menyimpan daftar aksi
 const actions = ref([])
 
+// ID aksi yang baru ditambahkan, untuk diberi highlight sementara
+const highlightId = ref(null)
+let highlightTimer = null
+
 // Load data dari localStorage saat komponen dimuat
 onMounted(() => {
   try {
@@ -32,6 +36,14 @@ onMounted(() => {
   }
 })
 
+// Mulai hitung mundur highlight setelah pengguna menutup popup sukses
+const startHighlightTimer = () => {
+  clearTimeout(highlightTimer)
+  highlightTimer = setTimeout(() => {
+    highlightId.value = null
+  }, 5000)
+}
+
 // Handler untuk menambah aksi baru
 const handleSubmit = (data) => {
   const newAction = {
@@ -42,6 +54,10 @@ const handleSubmit = (data) => {
 
   // Tambahkan ke array actions
   actions.value.unshift(newAction)
+
+  // Tandai kartu aksi baru (highlight hilang beberapa detik setelah popup ditutup)
+  clearTimeout(highlightTimer)
+  highlightId.value = newAction.id
 
   // Simpan ke localStorage
   try {

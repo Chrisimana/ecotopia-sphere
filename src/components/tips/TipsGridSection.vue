@@ -2,21 +2,43 @@
   <section class="bg-ghost-white py-16 px-4">
     <div class="max-w-6xl mx-auto">
       <!-- Filter Tags -->
-      <div class="flex flex-wrap gap-4 justify-center mb-12">
+      <div class="flex flex-wrap gap-3 justify-center mb-8" role="group" aria-label="Filter kategori tips">
         <button
             v-for="category in categories"
             :key="category"
+            type="button"
             @click="setActiveCategory(category)"
+            :aria-pressed="activeCategory === category"
             :class="[
-            'px-6 py-2 rounded-full font-semibold transition duration-300',
+            'inline-flex items-center gap-1 px-5 py-2 rounded-full font-semibold border-2 transition duration-300',
             activeCategory === category
-              ? 'bg-primary text-white'
-              : 'bg-white text-background hover:bg-secondary'
+              ? 'bg-background text-white border-background shadow-md ring-2 ring-offset-2 ring-secondary'
+              : 'bg-white text-background border-light-silver md:hover:bg-secondary md:hover:border-secondary'
           ]"
         >
+          <!-- Penanda filter aktif -->
+          <svg
+              v-if="activeCategory === category"
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+          </svg>
           {{ category }}
         </button>
       </div>
+
+      <!-- Keterangan hasil filter -->
+      <p
+          ref="resultInfoRef"
+          class="text-center text-background font-semibold mb-8 scroll-mt-4"
+          aria-live="polite"
+      >
+        {{ resultInfo }}
+      </p>
 
       <!-- Tips Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -31,7 +53,7 @@
           <h3 class="text-xl font-bold text-background mb-3">{{ tip.title }}</h3>
           <p class="text-primary mb-4">{{ tip.description }}</p>
           <router-link
-              :to="`/artikel/${tip.slug}`"
+              :to="{ path: `/artikel/${tip.slug}`, query: activeCategory !== 'Semua' ? { kategori: activeCategory } : {} }"
               class="text-primary font-semibold hover:text-background transition duration-300 inline-block"
           >
             Baca Selengkapnya →
@@ -43,7 +65,8 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 // Import icons
 import icon14 from '../../assets/icons/tips/hemat-energi-listrik.svg'
@@ -59,8 +82,17 @@ import icon23 from '../../assets/icons/tips/transportasi-ramah-lingkungan.svg'
 import icon24 from '../../assets/icons/tips/carpooling.svg'
 import icon25 from '../../assets/icons/tips/kendaraan-listrik.svg'
 
-const activeCategory = ref('Semua')
+const route = useRoute()
+const router = useRouter()
+const resultInfoRef = ref(null)
+
 const categories = ['Semua', 'Energi', 'Air', 'Sampah', 'Transportasi']
+
+// Kategori aktif dibaca dari URL (?kategori=Air) agar tetap aktif saat kembali dari artikel
+const activeCategory = computed(() => {
+  const kategori = route.query.kategori
+  return categories.includes(kategori) ? kategori : 'Semua'
+})
 
 const tips = ref([
   {
@@ -168,7 +200,24 @@ const filteredTips = computed(() => {
   return tips.value.filter(tip => tip.category === activeCategory.value)
 })
 
-const setActiveCategory = (category) => {
-  activeCategory.value = category
+// Keterangan jumlah tips yang sedang ditampilkan
+const resultInfo = computed(() => {
+  if (activeCategory.value === 'Semua') {
+    return `Menampilkan semua tips (${tips.value.length})`
+  }
+  return `Menampilkan ${filteredTips.value.length} tips kategori ${activeCategory.value}`
+})
+
+const setActiveCategory = async (category) => {
+  // Simpan kategori di URL tanpa menambah riwayat baru
+  await router.replace({
+    query: category === 'Semua' ? {} : { kategori: category }
+  })
+
+  // Di layar HP, scroll halus ke keterangan + awal grid supaya hasil filter langsung terlihat
+  if (window.innerWidth < 768) {
+    await nextTick()
+    resultInfoRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 }
-</script>!
+</script>

@@ -89,6 +89,11 @@ const router = createRouter({
 
     // Scroll kembali ke atas saat pindah route
     scrollBehavior(to, from, savedPosition) {
+        // Ganti filter kategori di halaman yang sama (?kategori=...) tidak perlu scroll ke atas
+        if (to.path === from.path) {
+            return false
+        }
+
         return {
             top: 0,
             behavior: 'smooth'

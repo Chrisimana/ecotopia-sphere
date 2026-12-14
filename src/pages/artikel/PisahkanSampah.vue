@@ -147,7 +147,7 @@
       <div class="container mx-auto px-4">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-6 justify-center items-center">
           <router-link
-              to="/tips"
+              :to="{ path: '/tips', query: $route.query.kategori ? { kategori: $route.query.kategori } : {} }"
               class="bg-primary text-white px-8 py-4 rounded-full hover:bg-background transition duration-300 font-semibold text-lg flex items-center"
           >
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
