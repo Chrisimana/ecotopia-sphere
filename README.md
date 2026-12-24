@@ -1,4 +1,4 @@
-# 🌿 EcoTopia Sphere
+# EcoTopia Sphere
 
 <div align="center">
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 📋 Deskripsi Proyek
+## Deskripsi Proyek
 
 **EcoTopia Sphere** adalah platform web interaktif yang dirancang untuk meningkatkan kesadaran masyarakat terhadap gaya hidup ramah lingkungan di era kota cerdas (Smart City). Platform ini menggambarkan bagaimana kehidupan manusia, alam, dan teknologi dapat membentuk lingkaran hijau berkelanjutan — di mana setiap individu berperan dalam menjaga keseimbangan bumi.
 
@@ -28,7 +28,7 @@ Dibangun dengan Vue 3, Vite, dan Tailwind CSS, EcoTopia Sphere menyediakan:
 
 ---
 
-## 📑 Daftar Isi
+## Daftar Isi
 
 - [Deskripsi Proyek](#-deskripsi-proyek)
 - [Demo](#-demo)
@@ -46,13 +46,7 @@ Dibangun dengan Vue 3, Vite, dan Tailwind CSS, EcoTopia Sphere menyediakan:
 
 ---
 
-## 🎮 Demo
-
-(Coming Soon)
-
----
-
-## 📸 Tampilan Aplikasi
+## Tampilan Aplikasi
 
 ### Halaman Beranda
 
@@ -84,7 +78,7 @@ Dibangun dengan Vue 3, Vite, dan Tailwind CSS, EcoTopia Sphere menyediakan:
 
 ---
 
-## 🎯 Latar Belakang
+## Latar Belakang
 
 Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan pentingnya gaya hidup berkelanjutan di tengah pesatnya perkembangan kota cerdas. Beberapa kebutuhan yang melatarbelakangi pembuatan EcoTopia Sphere:
 
@@ -95,9 +89,9 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 
 ---
 
-## 🌟 Fitur Utama
+## Fitur Utama
 
-### 🏠 Beranda
+### Beranda
 | Fitur | Deskripsi |
 |-------|-----------|
 | Hero Section | Tampilan utama dengan tagline dan navigasi ke halaman utama |
@@ -105,7 +99,7 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 | Dampak Nyata | Statistik animasi yang menampilkan dampak nyata dari aksi hijau kolektif |
 | CTA Section | Ajakan untuk mulai perjalanan hijau bersama |
 
-### 📚 Tips Gaya Hidup Hijau
+### Tips Gaya Hidup Hijau
 | Fitur | Deskripsi |
 |-------|-----------|
 | Filter Kategori | Filter tips berdasarkan kategori: Energi, Air, Sampah, Transportasi |
@@ -113,14 +107,14 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 | Halaman Artikel | Setiap tips memiliki halaman artikel tersendiri dengan konten mendalam |
 | Navigasi Artikel | Navbar dan footer disembunyikan di halaman artikel untuk fokus membaca |
 
-### 💡 Inovasi Cerdas
+### Inovasi Cerdas
 | Fitur | Deskripsi |
 |-------|-----------|
 | 10 Kartu Inovasi | Showcase inovasi teknologi hijau untuk kota cerdas |
 | Deskripsi Detail | Penjelasan teknis setiap inovasi secara ringkas dan informatif |
 | CTA Inovasi | Ajakan untuk mulai berkontribusi pada inovasi hijau |
 
-### 🤝 Smart Action
+### Smart Action
 | Fitur | Deskripsi |
 |-------|-----------|
 | Form Berbagi Aksi | Form interaktif untuk berbagi aksi hijau yang telah dilakukan |
@@ -130,7 +124,7 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 | Popup Konfirmasi | Notifikasi sukses setelah aksi berhasil dikirim |
 | Developer Reset | Fitur tersembunyi (tekan 'D' 3x) untuk menghapus semua data aksi |
 
-### ℹ️ Tentang
+### Tentang
 | Fitur | Deskripsi |
 |-------|-----------|
 | Visi & Misi | Penjelasan visi dan misi platform secara transparan |
@@ -139,7 +133,7 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 ### Core Technologies
 | Teknologi | Fungsi | Versi |
@@ -164,7 +158,7 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 
 ---
 
-## 🏗️ Arsitektur
+## Arsitektur
 
 ### Pola Desain yang Digunakan
 
@@ -176,7 +170,7 @@ Proyek ini lahir dari keprihatinan terhadap rendahnya kesadaran masyarakat akan 
 
 ---
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 ecotopiasphere/
@@ -240,7 +234,7 @@ ecotopiasphere/
 
 ---
 
-## 📥 Cara Instalasi
+## Cara Instalasi
 
 ### Prasyarat
 
@@ -284,7 +278,7 @@ npm run preview
 
 ---
 
-## 🎮 Cara Penggunaan
+## Cara Penggunaan
 
 ### Navigasi Halaman
 
@@ -312,118 +306,7 @@ Gunakan Navbar di bagian atas untuk berpindah antar halaman:
 
 ---
 
-## 👨‍💻 Peran Developer
-
-Saya mengembangkan seluruh proyek EcoTopia Sphere secara mandiri, mulai dari perencanaan arsitektur hingga implementasi fitur.
-
-### Kontribusi per Area
-
-| Area | Kontribusi |
-|------|------------|
-| **Perencanaan** | Merancang arsitektur komponen, struktur folder, dan alur data aplikasi |
-| **UI/UX Design** | Mendesain layout, color palette, dan pengalaman pengguna yang konsisten |
-| **Vue Components** | Membangun seluruh komponen SFC dengan Composition API |
-| **Routing** | Konfigurasi Vue Router dengan lazy loading dan scroll behavior |
-| **State Management** | Pengelolaan state reaktif dengan `ref` dan `computed` |
-| **Data Persistence** | Implementasi localStorage untuk menyimpan data Smart Action |
-| **Animasi** | Animasi counter pada statistik Dampak Nyata menggunakan `setInterval` |
-| **Responsive Design** | Layout responsif menggunakan Tailwind CSS grid dan flexbox |
-| **Konten** | Penulisan seluruh konten artikel, deskripsi inovasi, dan teks platform |
-
-### Fokus Pengembangan
-
-1. **Component-based Architecture** — Setiap section halaman dikemas dalam komponen terpisah untuk maintainability
-2. **Composition API** — Menggunakan Vue 3 Composition API untuk logika yang lebih terstruktur dan reusable
-3. **Tailwind CSS** — Utility-first approach untuk styling yang konsisten dan cepat
-4. **Lazy Loading** — Halaman artikel di-load secara dinamis untuk performa optimal
-5. **User Experience** — Animasi hover, transisi halus, dan feedback visual pada setiap interaksi
-
----
-
-## 📚 Pembelajaran dari Proyek (Lessons Learned)
-
-### Keterampilan Teknis yang Diperoleh
-
-#### 1. Vue 3 Composition API
-
-```javascript
-// Penggunaan ref, computed, dan onMounted secara bersamaan
-import { ref, computed, onMounted } from 'vue'
-
-const activeCategory = ref('Semua')
-
-const filteredTips = computed(() => {
-  if (activeCategory.value === 'Semua') return tips.value
-  return tips.value.filter(tip => tip.category === activeCategory.value)
-})
-
-onMounted(() => {
-  const savedActions = localStorage.getItem('smartActions')
-  if (savedActions) actions.value = JSON.parse(savedActions)
-})
-```
-
-#### 2. Vue Router dengan Lazy Loading
-
-```javascript
-// Lazy loading untuk halaman artikel agar bundle awal lebih kecil
-{
-  path: '/artikel/hemat-energi-listrik',
-  component: () => import('../pages/artikel/HematEnergiListrik.vue')
-}
-```
-
-#### 3. Props & Emits untuk Komunikasi Komponen
-
-```javascript
-// ActionForm mengirim data ke parent melalui emit
-const emit = defineEmits(['submit'])
-emit('submit', { ...form })
-
-// SmartAction.vue menerima dan memproses data
-const handleSubmit = (data) => {
-  const newAction = { ...data, id: Date.now(), timestamp: new Date().toISOString() }
-  actions.value.unshift(newAction)
-  localStorage.setItem('smartActions', JSON.stringify(actions.value))
-}
-```
-
-#### 4. Animasi dengan JavaScript
-
-```javascript
-// Animasi counter untuk statistik Dampak Nyata
-finalValues.forEach((finalValue, index) => {
-  let current = 0
-  const interval = setInterval(() => {
-    if (current >= finalValue) {
-      clearInterval(interval)
-    } else {
-      current++
-      animatedValues.value[index] = current
-    }
-  }, 60)
-})
-```
-
-#### 5. Tailwind CSS Custom Configuration
-
-```javascript
-// Mendefinisikan color palette kustom di tailwind.config.js
-theme: {
-  extend: {
-    colors: {
-      accent: '#FFFD8F',
-      secondary: '#B0CE88',
-      primary: '#4C763B',
-      background: '#043915',
-    }
-  }
-}
-```
-
----
-
-## 🙏 Ucapan Terima Kasih
+## Ucapan Terima Kasih
 
 ### Sumber Daya dan Referensi
 
